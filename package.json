@@ -1,0 +1,1 @@
+{ "name": "tao-tieng", "private": true, "type": "module", "dependencies": { "sherpa-onnx-node": "2.0.4", "wasm-media-encoders": "0.7.0", "pinyin-pro": "3.29.5" } }

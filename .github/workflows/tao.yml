@@ -1,0 +1,26 @@
+name: tao-tieng
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        phan: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: Tải giọng
+        run: |
+          R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          curl -fsSL --retry 5 $R/tts-models/matcha-icefall-zh-baker.tar.bz2 | tar xj && mv matcha-icefall-zh-baker nu
+          curl -fsSL --retry 5 $R/tts-models/vits-piper-zh_CN-chaowen-medium.tar.bz2 | tar xj && mv vits-piper-zh_CN-chaowen-medium nam
+          curl -fsSL --retry 5 -o vocos.onnx $R/vocoder-models/vocos-22khz-univ.onnx
+      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node tao.mjs ${{ matrix.phan }} 20
+      - uses: actions/upload-artifact@v4
+        with: { name: "am-${{ matrix.phan }}", path: am, if-no-files-found: error, retention-days: 3 }
