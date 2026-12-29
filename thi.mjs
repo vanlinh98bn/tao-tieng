@@ -17,6 +17,8 @@ export function epAm(tep, nhieu) {
     const m = phieu.get(am) ?? phieu.set(am, new Map()).get(am);
     m.set(k, (m.get(k) ?? 0) + 1);
   }
+  // Hai âm bộ Kokoro không ghi sẵn: 谁 shéi và 得 děi.
+  if (tep.startsWith("koko")) for (const [a, k] of [["shei", "ㄕ ㄟ"], ["dei", "ㄉ ㄟ"], ["me", "ㄇ ㄜ"]]) phieu.set(a, new Map([[k, 1]]));
   const b = new Map(); const ds = []; let i = 0;
   for (const [am, m] of phieu) {
     if (!/^[a-z]+$/.test(am)) continue;

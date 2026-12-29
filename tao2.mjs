@@ -8,7 +8,7 @@ import { chinh } from "./chinh.mjs";
 import CAU_HINH from "./cau-hinh.json" with { type: "json" };
 const { createMp3Encoder } = createRequire(import.meta.url)("wasm-media-encoders");
 const [phan, tong] = process.argv.slice(2).map(Number);
-const coNguoi = new Set(JSON.parse(readFileSync("nguoi.json", "utf8")).map((x) => x[0]));
+const coNguoi = new Set(JSON.parse(readFileSync("nguoi-tot.json", "utf8")).map((x) => x[0]));
 const ds = JSON.parse(readFileSync("cau.json", "utf8")).filter((x) => !coNguoi.has(x[0])).filter((_, i) => i % tong === phan);
 const lech = (p, q) => { let d = q.map((_, i) => i).concat(q.length); for (let i = 1; i <= p.length; i++) { const n = [i]; for (let j = 1; j <= q.length; j++) n[j] = Math.min(n[j - 1] + 1, d[j] + 1, d[j - 1] + (p[i - 1] === q[j - 1] ? 0 : 1)); d = n; } return d[q.length]; };
 const am0 = (t) => pinyin(t, { type: "array", toneType: "none" }).map((z) => z.replace("ü", "v"));

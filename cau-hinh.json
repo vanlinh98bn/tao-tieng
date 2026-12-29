@@ -1,1 +1,202 @@
-{"nu":{"thu":[{"bo":"nu","toc":0.94}]}}
+{
+ "nu": {
+  "thu": [
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.93
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.86
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 1
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.93,
+    "dau": true
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.8
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 1.08
+   },
+   {
+    "bo": "koko",
+    "sid": 5,
+    "toc": 0.92,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 5,
+    "toc": 0.85,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 11,
+    "toc": 0.92,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 11,
+    "toc": 0.85,
+    "phat": 0.5
+   }
+  ]
+ },
+ "nu2": {
+  "thu": [
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.93
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.86
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 1
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.93,
+    "dau": true
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.8
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 1.08
+   },
+   {
+    "bo": "koko",
+    "sid": 6,
+    "toc": 0.92,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 6,
+    "toc": 0.85,
+    "phat": 0.5
+   }
+  ]
+ },
+ "nam": {
+  "thu": [
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.93
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.86
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 1
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.93,
+    "dau": true
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.8
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 1.08
+   },
+   {
+    "bo": "koko",
+    "sid": 59,
+    "toc": 0.92,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 59,
+    "toc": 0.85,
+    "phat": 0.5
+   }
+  ]
+ },
+ "nam2": {
+  "thu": [
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.93
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.86
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 1
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.93,
+    "dau": true
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.8
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 1.08
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 0.92,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 0.85,
+    "phat": 0.5
+   }
+  ]
+ }
+}
