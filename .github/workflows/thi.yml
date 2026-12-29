@@ -1,0 +1,35 @@
+name: thi-giong
+on:
+  workflow_dispatch:
+    inputs:
+      viec: { description: "JSON: [[bộ, giọng đầu, giọng cuối, số từ], …]", required: true }
+permissions:
+  contents: read
+jobs:
+  thi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        viec: ${{ fromJSON(inputs.viec) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: Tải giọng và máy nghe
+        run: |
+          R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          lay() { mkdir -p $2; curl -fsSL --retry 5 $R/$1.tar.bz2 | tar xj -C $2 --strip-components=1; }
+          case "${{ matrix.viec[0] }}" in
+            koko) lay tts-models/kokoro-multi-lang-v1_1 koko ;;
+            melo) lay tts-models/vits-melo-tts-zh_en melo ;;
+            xiaoya) lay tts-models/vits-piper-zh_CN-xiao_ya-medium xiaoya ;;
+            nam) lay tts-models/vits-piper-zh_CN-chaowen-medium nam ;;
+            nu) lay tts-models/matcha-icefall-zh-baker nu; curl -fsSL --retry 5 -o vocos.onnx $R/vocoder-models/vocos-22khz-univ.onnx ;;
+          esac
+          lay asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09 sv
+          lay asr-models/sherpa-onnx-paraformer-zh-int8-2025-10-07 pf
+          ls; for d in koko melo xiaoya nam; do [ -d $d ] && cat $d/MODEL_CARD $d/README.md 2>/dev/null | head -20 && grep -m3 -E "^(呼|的|女) " $d/lexicon*.txt; done; true
+      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node thi.mjs ${{ join(matrix.viec, ' ') }} 2>&1 | grep -v -i resampl | grep -v rate
