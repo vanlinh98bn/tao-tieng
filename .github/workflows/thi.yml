@@ -32,4 +32,4 @@ jobs:
           lay asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09 sv
           lay asr-models/sherpa-onnx-paraformer-zh-int8-2025-10-07 pf
           ls; for d in koko melo xiaoya nam; do [ -d $d ] && cat $d/MODEL_CARD $d/README.md 2>/dev/null | head -20 && grep -m3 -E "^(呼|的|女) " $d/lexicon*.txt; done; true
-      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node thi.mjs ${{ join(matrix.viec, ' ') }} 2>&1 | grep -v -i resampl | grep -v rate
+      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node ${{ matrix.viec[4] && 'thi-cau.mjs' || 'thi.mjs' }} ${{ join(matrix.viec, ' ') }} 2>&1 | grep -v -i resampl | grep -v rate
