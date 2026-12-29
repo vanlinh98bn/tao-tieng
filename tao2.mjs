@@ -32,7 +32,7 @@ for (const [m, giong, am, zh, goc] of ds) {
     const d = cham(y, g.hz, zh, goc.split(" ")); if (thu.phat) d.diem += thu.phat;
     if (!hay || d.diem < hay.diem) hay = { ...d, y, hz: g.hz };
     if (hay.nhieu === 0 && (hay.th === 0 || !ngan || lan >= 3)) break;
-    if (hay.it === 0 && lan >= 5) break;
+    if (hay.it === 0 && lan >= 9) break;
   }
   if (!hay) { console.log("KHÔNG CÓ", zh); continue; }
   ma.configure({ sampleRate: hay.hz, channels: 1, bitrate: 40 });

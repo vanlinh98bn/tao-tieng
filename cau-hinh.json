@@ -9,51 +9,115 @@
    {
     "bo": "koko",
     "sid": 7,
-    "toc": 0.86
+    "toc": 0.88
    },
    {
     "bo": "koko",
     "sid": 7,
-    "toc": 1
+    "toc": 0.97
    },
    {
     "bo": "koko",
     "sid": 7,
-    "toc": 0.93,
+    "toc": 0.83
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 1.03
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.78
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 1.1
+   },
+   {
+    "bo": "koko",
+    "sid": 7,
+    "toc": 0.9,
     "dau": true
    },
    {
     "bo": "koko",
     "sid": 7,
-    "toc": 0.8
-   },
-   {
-    "bo": "koko",
-    "sid": 7,
-    "toc": 1.08
+    "toc": 1,
+    "dau": true
    },
    {
     "bo": "koko",
     "sid": 5,
-    "toc": 0.92,
+    "toc": 0.93,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 5,
-    "toc": 0.85,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 5,
+    "toc": 1,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 4,
+    "toc": 0.93,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 4,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 4,
+    "toc": 1,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 10,
+    "toc": 0.93,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 10,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 10,
+    "toc": 1,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 11,
-    "toc": 0.92,
+    "toc": 0.93,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 11,
-    "toc": 0.85,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 11,
+    "toc": 1,
     "phat": 0.5
    }
   ]
@@ -68,39 +132,79 @@
    {
     "bo": "koko",
     "sid": 53,
-    "toc": 0.86
+    "toc": 0.88
    },
    {
     "bo": "koko",
     "sid": 53,
-    "toc": 1
+    "toc": 0.97
    },
    {
     "bo": "koko",
     "sid": 53,
-    "toc": 0.93,
+    "toc": 0.83
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 1.03
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.78
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 1.1
+   },
+   {
+    "bo": "koko",
+    "sid": 53,
+    "toc": 0.9,
     "dau": true
    },
    {
     "bo": "koko",
     "sid": 53,
-    "toc": 0.8
-   },
-   {
-    "bo": "koko",
-    "sid": 53,
-    "toc": 1.08
+    "toc": 1,
+    "dau": true
    },
    {
     "bo": "koko",
     "sid": 6,
-    "toc": 0.92,
+    "toc": 0.93,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 6,
-    "toc": 0.85,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 6,
+    "toc": 1,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 50,
+    "toc": 0.93,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 50,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 50,
+    "toc": 1,
     "phat": 0.5
    }
   ]
@@ -115,39 +219,79 @@
    {
     "bo": "koko",
     "sid": 58,
-    "toc": 0.86
+    "toc": 0.88
    },
    {
     "bo": "koko",
     "sid": 58,
-    "toc": 1
+    "toc": 0.97
    },
    {
     "bo": "koko",
     "sid": 58,
-    "toc": 0.93,
+    "toc": 0.83
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 1.03
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.78
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 1.1
+   },
+   {
+    "bo": "koko",
+    "sid": 58,
+    "toc": 0.9,
     "dau": true
    },
    {
     "bo": "koko",
     "sid": 58,
-    "toc": 0.8
-   },
-   {
-    "bo": "koko",
-    "sid": 58,
-    "toc": 1.08
+    "toc": 1,
+    "dau": true
    },
    {
     "bo": "koko",
     "sid": 59,
-    "toc": 0.92,
+    "toc": 0.93,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 59,
-    "toc": 0.85,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 59,
+    "toc": 1,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 0.93,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 1,
     "phat": 0.5
    }
   ]
@@ -162,39 +306,61 @@
    {
     "bo": "koko",
     "sid": 60,
-    "toc": 0.86
+    "toc": 0.88
    },
    {
     "bo": "koko",
     "sid": 60,
-    "toc": 1
+    "toc": 0.97
    },
    {
     "bo": "koko",
     "sid": 60,
-    "toc": 0.93,
+    "toc": 0.83
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 1.03
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.78
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 1.1
+   },
+   {
+    "bo": "koko",
+    "sid": 60,
+    "toc": 0.9,
     "dau": true
    },
    {
     "bo": "koko",
     "sid": 60,
-    "toc": 0.8
-   },
-   {
-    "bo": "koko",
-    "sid": 60,
-    "toc": 1.08
+    "toc": 1,
+    "dau": true
    },
    {
     "bo": "koko",
     "sid": 62,
-    "toc": 0.92,
+    "toc": 0.93,
     "phat": 0.5
    },
    {
     "bo": "koko",
     "sid": 62,
-    "toc": 0.85,
+    "toc": 0.86,
+    "phat": 0.5
+   },
+   {
+    "bo": "koko",
+    "sid": 62,
+    "toc": 1,
     "phat": 0.5
    }
   ]
