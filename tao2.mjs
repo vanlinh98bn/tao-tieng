@@ -49,7 +49,7 @@ for (const [m, giong, am, zh, goc0, noi] of ds) {
     if (hay.it === 0 && lan >= 9) break;
   }
   if (!hay) { console.log("KHÔNG CÓ", zh); continue; }
-  ma.configure({ sampleRate: hay.hz, channels: 1, bitrate: 64 });
+  ma.configure({ sampleRate: hay.hz, channels: 1, bitrate: 48 });
   const thu = `am/${m.slice(-2)}`; mkdirSync(thu, { recursive: true });
   writeFileSync(`${thu}/${m}.mp3`, Buffer.concat([Buffer.from(ma.encode([hay.y])), Buffer.from(ma.finalize())]));
   kq.push([m, giong, zh, hay.it, hay.nhieu, hay.th, lan, hay.t, hay.doi]);
