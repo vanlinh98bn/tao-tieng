@@ -44,15 +44,15 @@ for (const [m, giong, am, zh, goc0, noi] of ds) {
     try { x = g.tieng([...(thu.dau ? ["，"] : []), ...ds2, ...(cuoi ? [] : ["。"])], thu.sid, layToc(g, thu.sid) * thu.toc * (soAm <= 3 ? 0.85 : 1)); } catch (e) { console.log("LỖI", zh, e.message); continue; }
     const y = chinh(x, thu.cao ?? 1, g.hz); lan++;
     const d = cham(y, g.hz, zh2, goc.split(" "), cuon); if (thu.phat) d.diem += thu.phat;
-    if (!hay || d.diem < hay.diem) hay = { ...d, y, hz: g.hz };
+    if (!hay || d.diem < hay.diem) hay = { ...d, y, hz: g.hz, doi: thu.phat ? 1 : 0 };
     if (hay.nhieu === 0 && (hay.th === 0 || !ngan || lan >= 3)) break;
     if (hay.it === 0 && lan >= 9) break;
   }
   if (!hay) { console.log("KHÔNG CÓ", zh); continue; }
-  ma.configure({ sampleRate: hay.hz, channels: 1, bitrate: 56 });
+  ma.configure({ sampleRate: hay.hz, channels: 1, bitrate: 64 });
   const thu = `am/${m.slice(-2)}`; mkdirSync(thu, { recursive: true });
   writeFileSync(`${thu}/${m}.mp3`, Buffer.concat([Buffer.from(ma.encode([hay.y])), Buffer.from(ma.finalize())]));
-  kq.push([m, giong, zh, hay.it, hay.nhieu, hay.th, lan, hay.t]);
+  kq.push([m, giong, zh, hay.it, hay.nhieu, hay.th, lan, hay.t, hay.doi]);
   if (++n % 25 === 0) console.log(`${n}/${ds.length} ${((Date.now() - t0) / 1000).toFixed(0)}s chưa khớp ${kq.filter((x) => x[3]).length}`);
 }
 mkdirSync("am", { recursive: true }); writeFileSync(`am/kq-${phan}.json`, JSON.stringify(kq));
