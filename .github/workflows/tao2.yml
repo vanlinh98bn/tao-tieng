@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       phan: { description: "JSON các phần cần chạy", required: true }
+      tep: { description: "Tập lệnh", default: "tao2.mjs" }
       tong: { description: "Tổng số phần", required: true }
 permissions:
   contents: read
@@ -23,6 +24,6 @@ jobs:
           R=https://github.com/k2-fsa/sherpa-onnx/releases/download
           lay() { mkdir -p $2; curl -fsSL --retry 5 $R/$1.tar.bz2 | tar xj -C $2 --strip-components=1; }
           lay tts-models/kokoro-multi-lang-v1_1 koko & lay asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09 sv & lay asr-models/sherpa-onnx-paraformer-zh-int8-2025-10-07 pf & wait; ls koko sv pf
-      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node tao2.mjs ${{ matrix.phan }} ${{ inputs.tong }} 2>&1 | grep -v -i -E "resampl|rate"
+      - run: LD_LIBRARY_PATH=$PWD/node_modules/sherpa-onnx-linux-x64:$LD_LIBRARY_PATH node ${{ inputs.tep }} ${{ matrix.phan }} ${{ inputs.tong }} 2>&1 | grep -v -i -E "resampl|rate"
       - uses: actions/upload-artifact@v4
         with: { name: "am2-${{ matrix.phan }}", path: am, if-no-files-found: error, retention-days: 5 }

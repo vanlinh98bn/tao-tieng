@@ -5,7 +5,7 @@ import { pinyin } from "pinyin-pro";
 const s = createRequire(import.meta.url)("sherpa-onnx-node");
 const DAU = { ā: "a1", á: "a2", ǎ: "a3", à: "a4", ē: "e1", é: "e2", ě: "e3", è: "e4", ī: "i1", í: "i2", ǐ: "i3", ì: "i4", ō: "o1", ó: "o2", ǒ: "o3", ò: "o4", ū: "u1", ú: "u2", ǔ: "u3", ù: "u4", ǖ: "v1", ǘ: "v2", ǚ: "v3", ǜ: "v4", ü: "v0" };
 const soHoa = (py) => { let t = 0; const am = [...py.normalize("NFC")].map((c) => (DAU[c] ? ((t ||= Number(DAU[c][1])), DAU[c][0]) : c)).join(""); return am + t; };
-const chu = (i) => String.fromCodePoint(0x4e00 + i * 9);
+const chu = (i) => String.fromCodePoint(0x4e00 + i * 2);
 /** Từ điển ép âm: mỗi âm tiết có thanh gắn một chữ, lấy cách ghi âm của chính bộ giọng. */
 export function epAm(tep, nhieu) {
   const phieu = new Map();
@@ -23,7 +23,8 @@ export function epAm(tep, nhieu) {
   for (const [am, m] of phieu) {
     if (!/^[a-z]+$/.test(am)) continue;
     const k = [...m].sort((x, y) => y[1] - x[1])[0][0];
-    for (const t of [1, 2, 3, 4, 5]) { const c = chu(i++); b.set(am + (t === 5 ? 0 : t), c); ds.push(nhieu === "piper" ? `${c} ${k} ${t} _` : nhieu ? `${c} ${k} ${k.split(" ").map(() => t).join(" ")}` : `${c} ${k} ${t}`); }
+    for (const t of [1, 2, 3, 4, 5]) { const c = chu(i++); b.set(am + (t === 5 ? 0 : t), c); if (!nhieu) { const v = t === 5 ? 0 : t; const them = (duoi, am2) => { const c2 = chu(i++); b.set(am + duoi + v, c2); ds.push(`${c2} ${am2}`); }; them("/", `${k} ${t} /`); them("r", `${k} R ${t}`); them("r/", `${k} R ${t} /`); }
+      ds.push(nhieu === "piper" ? `${c} ${k} ${t} _` : nhieu ? `${c} ${k} ${k.split(" ").map(() => t).join(" ")}` : `${c} ${k} ${t}`); }
   }
   writeFileSync("ep.txt", ds.join("\n") + "\n");
   return b;
@@ -41,6 +42,12 @@ export function nap(bo) {
   } else { b = null; const f = { xiaoya: "zh_CN-xiao_ya-medium.onnx", nam: "zh_CN-chaowen-medium.onnx" }[bo]; b = epAm(`${bo}/lexicon.txt`, "piper"); model = { vits: { model: `${bo}/${f}`, tokens: `${bo}/tokens.txt`, lexicon: "ep.txt", noiseScale: 0.5, noiseScaleW: 0.6 } }; }
   const tts = new s.OfflineTts({ model: { ...model, numThreads: luong, provider: "cpu" }, maxNumSentences: 1 });
   return { hz: tts.sampleRate, so: tts.numSpeakers, tieng: (am, sid, speed) => Float32Array.from(tts.generate({ text: am.map((x) => { if (!/^[a-z]/.test(x)) return x; const c = b.get(x) ?? b.get(x.replace(/0$/, "1")); if (!c) throw new Error("thiếu " + x); return c; }).join(""), sid, speed }).samples) };
+}
+/** Gộp 儿 vào âm trước và đánh dấu hết từ (/) giữa hai từ liền nhau, đúng cách ghi khi bộ Kokoro được dạy. */
+export function ghepTu(am, noi) {
+  const kq = [];
+  am.forEach((x, i) => { if (noi[i] === "r") kq[kq.length - 1] = kq.at(-1).replace(/(\d)$/, "r$1"); else kq.push(x); if (/^[a-z]/.test(x) && /^[a-z]/.test(am[i + 1] ?? "") && noi[i + 1] === "0") kq[kq.length - 1] = kq.at(-1).replace(/(\d)$/, "/$1"); });
+  return kq;
 }
 /** Cắt lấy lần đọc thứ hai của "từ，từ。": chỗ lặng dài nhất ở khúc giữa. */
 export function latHai(x, hz) {
